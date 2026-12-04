@@ -1,0 +1,14 @@
+# Visual Studio cache
+.vs/
+
+# Binary build payloads belong in GitHub Releases, NOT git commit history
+*.exe
+*.zip
+*.msi
+*.7z
+*.pdb
+*.log
+*.part
+
+# Local secrets
+.env
