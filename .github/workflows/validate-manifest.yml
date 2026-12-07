@@ -1,0 +1,47 @@
+name: Validate Release Manifest
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PXDentalReleases
+        uses: actions/checkout@v4
+
+      - name: Verify no binary payloads committed to Git history
+        shell: bash
+        run: |
+          BAD_FILES=$(git ls-files '*.exe' '*.zip' '*.msi' '*.7z' '*.pdb' || true)
+          if [ -n "$BAD_FILES" ]; then
+            echo "ERROR: Binary payloads must live in GitHub Releases, not Git commits:"
+            echo "$BAD_FILES"
+            exit 1
+          fi
+
+      - name: Validate manifest.json schema and integrity fields
+        shell: pwsh
+        run: |
+          $manifestPath = "manifest.json"
+          if (-not (Test-Path $manifestPath)) { throw "manifest.json is missing." }
+
+          $m = Get-Content $manifestPath -Raw | ConvertFrom-Json
+          if ([string]::IsNullOrWhiteSpace($m.product)) { throw "Missing 'product' field." }
+          if ([string]::IsNullOrWhiteSpace($m.latestVersion)) { throw "Missing 'latestVersion' field." }
+          if (-not $m.versions -or $m.versions.Count -eq 0) { throw "'versions' array must not be empty." }
+
+          foreach ($v in $m.versions) {
+            if ([string]::IsNullOrWhiteSpace($v.version)) { throw "Version entry missing 'version'." }
+            if ([string]::IsNullOrWhiteSpace($v.dbSchemaVersion)) { throw "$($v.version): missing 'dbSchemaVersion'." }
+            if ([string]::IsNullOrWhiteSpace($v.packageFileName)) { throw "$($v.version): missing 'packageFileName'." }
+            if ([string]::IsNullOrWhiteSpace($v.packageUrl)) { throw "$($v.version): missing 'packageUrl'." }
+            if ($v.packageSizeBytes -le 0) { throw "$($v.version): 'packageSizeBytes' must be > 0." }
+            if ($v.sha256 -notmatch '^[A-Fa-f0-9]{64}$') { throw "$($v.version): invalid SHA-256 format '$($v.sha256)'." }
+            if (-not $v.supportedModes -or $v.supportedModes.Count -eq 0) { throw "$($v.version): missing 'supportedModes'." }
+            Write-Host "Verified $($v.version) ($($v.dbSchemaVersion)) - $($v.packageSizeBytes) bytes - SHA256 OK"
+          }
