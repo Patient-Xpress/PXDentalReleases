@@ -35,13 +35,20 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($m.latestVersion)) { throw "Missing 'latestVersion' field." }
           if (-not $m.versions -or $m.versions.Count -eq 0) { throw "'versions' array must not be empty." }
 
+          $seen = @{}
           foreach ($v in $m.versions) {
             if ([string]::IsNullOrWhiteSpace($v.version)) { throw "Version entry missing 'version'." }
+            if ($seen.ContainsKey($v.version)) { throw "Duplicate version entry in manifest: $($v.version)" }
+            $seen[$v.version] = $true
             if ([string]::IsNullOrWhiteSpace($v.dbSchemaVersion)) { throw "$($v.version): missing 'dbSchemaVersion'." }
             if ([string]::IsNullOrWhiteSpace($v.packageFileName)) { throw "$($v.version): missing 'packageFileName'." }
-            if ([string]::IsNullOrWhiteSpace($v.packageUrl)) { throw "$($v.version): missing 'packageUrl'." }
+            if ($v.packageUrl -notmatch '^https://') { throw "$($v.version): 'packageUrl' must use HTTPS: $($v.packageUrl)" }
             if ($v.packageSizeBytes -le 0) { throw "$($v.version): 'packageSizeBytes' must be > 0." }
             if ($v.sha256 -notmatch '^[A-Fa-f0-9]{64}$') { throw "$($v.version): invalid SHA-256 format '$($v.sha256)'." }
+            if ($v.hasFreshSeed -and [string]::IsNullOrWhiteSpace($v.seedFileName)) { throw "$($v.version): 'hasFreshSeed=true' requires 'seedFileName'." }
             if (-not $v.supportedModes -or $v.supportedModes.Count -eq 0) { throw "$($v.version): missing 'supportedModes'." }
             Write-Host "Verified $($v.version) ($($v.dbSchemaVersion)) - $($v.packageSizeBytes) bytes - SHA256 OK"
+          }
+          if (-not $seen.ContainsKey($m.latestVersion)) {
+            throw "latestVersion '$($m.latestVersion)' does not match any entry in 'versions'."
           }
