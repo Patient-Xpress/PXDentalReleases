@@ -1,9 +1,26 @@
 {
   "product": "PXDental",
-  "latestVersion": "26.1",
+  "latestVersion": "26.2",
   "minInstallerVersion": "1.0.0",
-  "manifestUpdatedUtc": "2026-12-11T13:32:45Z",
+  "manifestUpdatedUtc": "2026-12-14T12:46:26Z",
   "versions": [
+    {
+      "version": "26.2",
+      "displayTitle": "PXDental 26.2",
+      "dbSchemaVersion": "26.2.39.0",
+      "databaseName": "opendental26_2",
+      "packageFileName": "PXDental_Package_26_2.zip",
+      "packageUrl": "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.2/PXDental_Package_26_2.zip",
+      "packageSizeBytes": 90413581,
+      "sha256": "E643BD0CF21B1455FCC63D771562C792C77337F312EF772EA0168EC3187ADB15",
+      "hasFreshSeed": true,
+      "seedFileName": "PXDental_Fresh_26_2.sql",
+      "supportedModes": [
+        "NewServer",
+        "ExistingServer",
+        "Workstation"
+      ]
+    },
     {
       "version": "26.1",
       "displayTitle": "PXDental 26.1 (Stable LTS)",
