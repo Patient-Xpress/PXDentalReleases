@@ -1,60 +1,64 @@
-{
-  "product": "PXDental",
-  "latestVersion": "26.2",
-  "minInstallerVersion": "1.0.0",
-  "manifestUpdatedUtc": "2026-12-23T09:00:32Z",
-  "versions": [
-    {
-      "version": "26.2",
-      "displayTitle": "PXDental 26.2",
-      "dbSchemaVersion": "26.2.39.0",
-      "packageFileName": "PXDental_Package_26_2.zip",
-      "packageUrl": "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.2/PXDental_Package_26_2.zip",
-      "packageSizeBytes": 90447447,
-      "sha256": "E74B68EB047DB48237C6672D8D9C1AA39A1F4EF37723CDD57EF0DEE6BAE18407",
-      "hasFreshSeed": true,
-      "seedFileName": "PXDental_Fresh_26_2.sql",
-      "supportedModes": [
-        "NewServer",
-        "ExistingServer",
-        "Workstation"
-      ],
-      "databaseName": "opendental26_2",
-      "updatePackageFileName": "PXDental_Update_26_2.zip",
-      "updatePackageUrl": "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.2/PXDental_Update_26_2.zip",
-      "updatePackageSizeBytes": 90112714,
-      "updateSha256": "3B0007C9B7FE9C8A81D575FB7A2576644A4050D36BCFC4590E8F3AB58103B1BF",
-      "deltaFromSha256": "A79315AB173EAA8D203FE92BFAC615F3BC7DA07177B5F780A691ABCA6FB00D68",
-      "deltaPackageFileName": "PXDental_Delta_26_2.zip",
-      "deltaPackageUrl": "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.2/PXDental_Delta_26_2.zip",
-      "deltaPackageSizeBytes": 4701648,
-      "deltaSha256": "03AB92ABF1C743E56592D06AE67426BE9CF4CC806312AF9443A0F1AB1F999F7C"
-    },
-    {
-      "version": "26.1",
-      "displayTitle": "PXDental 26.1 (Stable LTS)",
-      "dbSchemaVersion": "26.1.11.0",
-      "packageFileName": "PXDental_Package_26_1.zip",
-      "packageUrl": "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.1/PXDental_Package_26_1.zip",
-      "packageSizeBytes": 79951318,
-      "sha256": "489E05F1D6208D0AA114A052BCA516DE6AD98AAEADD51E9FF1537736B701C32D",
-      "hasFreshSeed": true,
-      "seedFileName": "PXDental_Fresh_26_1.sql",
-      "supportedModes": [
-        "NewServer",
-        "ExistingServer",
-        "Workstation"
-      ],
-      "databaseName": "opendental26_1",
-      "updatePackageFileName": "PXDental_Update_26_1.zip",
-      "updatePackageUrl": "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.1/PXDental_Update_26_1.zip",
-      "updatePackageSizeBytes": 79655789,
-      "updateSha256": "2497C57C4EDC7C83533834FA9B4CF47B9A3619F71F8C729C7104C529D83FAA05",
-      "deltaFromSha256": "F6439EEA397EF924B763117FB3764D311B16AE663607F7B4301947F83B44EDD6",
-      "deltaPackageFileName": "PXDental_Delta_26_1.zip",
-      "deltaPackageUrl": "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.1/PXDental_Delta_26_1.zip",
-      "deltaPackageSizeBytes": 4416079,
-      "deltaSha256": "012A23AA371EEB79C72A09196483E3FB66153E750E644A6D93FB167D9640ECF0"
-    }
-  ]
+﻿{
+    "product":  "PXDental",
+    "latestVersion":  "26.2",
+    "minInstallerVersion":  "1.0.0",
+    "manifestUpdatedUtc":  "2026-12-23T16:07:15Z",
+    "versions":  [
+                     {
+                         "version":  "26.2",
+                         "displayTitle":  "PXDental 26.2",
+                         "dbSchemaVersion":  "26.2.39.0",
+                         "packageFileName":  "PXDental_Package_26_2.zip",
+                         "packageUrl":  "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.2/PXDental_Package_26_2.zip",
+                         "packageSizeBytes":  90447447,
+                         "sha256":  "E74B68EB047DB48237C6672D8D9C1AA39A1F4EF37723CDD57EF0DEE6BAE18407",
+                         "hasFreshSeed":  true,
+                         "seedFileName":  "PXDental_Fresh_26_2.sql",
+                         "supportedModes":  [
+                                                "NewServer",
+                                                "ExistingServer",
+                                                "Workstation"
+                                            ],
+                         "databaseName":  "opendental26_2",
+                         "updatePackageFileName":  "PXDental_Update_26_2.zip",
+                         "updatePackageUrl":  "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.2/PXDental_Update_26_2.zip",
+                         "updatePackageSizeBytes":  90112714,
+                         "updateSha256":  "3B0007C9B7FE9C8A81D575FB7A2576644A4050D36BCFC4590E8F3AB58103B1BF",
+                         "deltaFromSha256":  "A79315AB173EAA8D203FE92BFAC615F3BC7DA07177B5F780A691ABCA6FB00D68",
+                         "deltaPackageFileName":  "PXDental_Delta_26_2.zip",
+                         "deltaPackageUrl":  "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.2/PXDental_Delta_26_2.zip",
+                         "deltaPackageSizeBytes":  4701648,
+                         "deltaSha256":  "03AB92ABF1C743E56592D06AE67426BE9CF4CC806312AF9443A0F1AB1F999F7C"
+                     },
+                     {
+                         "version":  "26.1",
+                         "displayTitle":  "PXDental 26.1 (Stable LTS)",
+                         "dbSchemaVersion":  "26.1.11.0",
+                         "packageFileName":  "PXDental_Package_26_1.zip",
+                         "packageUrl":  "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.1/PXDental_Package_26_1.zip",
+                         "packageSizeBytes":  78899521,
+                         "sha256":  "BA777516546B6C1D80487654EE393239F132E6CC8E43D0EE6DEA8A8BD34E0060",
+                         "hasFreshSeed":  true,
+                         "seedFileName":  "PXDental_Fresh_26_1.sql",
+                         "supportedModes":  [
+                                                "NewServer",
+                                                "ExistingServer",
+                                                "Workstation"
+                                            ],
+                         "databaseName":  "opendental26_1",
+                         "updatePackageFileName":  "PXDental_Update_26_1.zip",
+                         "updatePackageUrl":  "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.1/PXDental_Update_26_1.zip",
+                         "updatePackageSizeBytes":  78605472,
+                         "updateSha256":  "324F8E08B3C6A0B8B54EA6F6200D4F1210C7D875B7495A7FB99EB5D847EC84C7",
+                         "deltaFromSha256":  "489E05F1D6208D0AA114A052BCA516DE6AD98AAEADD51E9FF1537736B701C32D",
+                         "deltaPackageFileName":  "PXDental_Delta_26_1.zip",
+                         "deltaPackageUrl":  "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.1/PXDental_Delta_26_1.zip",
+                         "deltaPackageSizeBytes":  32904281,
+                         "deltaSha256":  "59F52FA3DE18CB30BE40C2C6031147BF62D5286C1616D1BEB4739624B85BDEF0"
+                     }
+                 ],
+    "updaterVersion":  "2.0.0.0",
+    "updaterUrl":  "https://github.com/Patient-Xpress/PXDentalReleases/releases/download/v26.2/PXDentalSetup.exe",
+    "updaterSha256":  "4AFA90C827E6DE8F0F6E9D6828EB404CE7BD735815EB909FF2282011D96AD172",
+    "updaterSizeBytes":  1693184
 }
